@@ -1,0 +1,22 @@
+<!--
+  @description       : 
+  @author            : josue.quintanar@globant.com
+  @group             : 
+  @last modified on  : 02-02-2022
+  @last modified by  : josue.quintanar@globant.com
+-->
+<aura:component
+  implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,forceCommunity:availableForAllPageTypes,force:lightningQuickAction,lightning:isUrlAddressable"
+  access="global">
+    <aura:attribute name="isComunity" type="boolean" default="false" />
+    <aura:attribute name="crecordId" type="String" />
+    <aura:attribute name="quoteId" type="String" />
+    <aura:attribute name="status" type="String" />
+    <lightning:workspaceAPI aura:id="workspace" />
+    <lightning:navigation aura:id="navService"/>
+    <aura:handler name="init" value="{!this}" action="{!c.init}" />
+    <div class="slds-theme_default">
+        <c:ccp_modeladorMainContainer isComunity="{!v.isComunity}" oncreatequote="{!c.navigateQuote}" opportunityId='{!v.crecordId}' quoteId='{!v.quoteId}' mode='{!v.status}'/>
+        <!-- <c:ccp_modeladorContainer opportunityId='{!v.crecordId}' quoteId='{!v.quoteId}' status='{!v.status}'/> -->
+    </div>
+</aura:component>
