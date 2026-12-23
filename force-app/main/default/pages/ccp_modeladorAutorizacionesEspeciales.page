@@ -2,11 +2,10 @@
 @description       : Pdf del modelador de autorizaciones especiales 
 @author            : estefania.jaramillo@globant.com
 @group             : 
-@last modified on  : 03-15-2023
-@last modified by  : estefania.jaramillo@globant.com
+@last modified on  : 12-23-2026
+@last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
 -->
-<apex:page id="PdfOfertaComercial2" controller="ccp_modeladorAutorizaciones_ctr" action="{!obtenerContenido}" applyBodyTag="false"
-    standardStylesheets="true" renderAs="pdf">
+<apex:page id="PdfOfertaComercial2" controller="ccp_modeladorAutorizaciones_ctr" applyBodyTag="false" standardStylesheets="true" renderAs="pdf">
 
     <head>
         <style type="text/css" media="print">

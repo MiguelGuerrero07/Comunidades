@@ -2,7 +2,7 @@
  * @description       :
  * @author            : estefania.jaramillo@globant.com
  * @group             :
- * @last modified on  : 11-20-2026
+ * @last modified on  : 12-23-2026
  * @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
  **/
 import { LightningElement, api, wire, track } from "lwc";
@@ -71,7 +71,7 @@ import JERARQUIZACION from "@salesforce/schema/Quote.CCP_JerarquizacionExpedient
 import mtdObtListDocuments from "@salesforce/apex/CCP_ListVIewDocumentsEBS_Ctrl.mtdObtListDocuments";
 import linkRankMethod from "@salesforce/apex/CCP_ListVIewDocumentsEBS_Ctrl.linkRankMethod";
 import getParametrosFamilia from "@salesforce/apex/CCP_ModeladorSemaforo_ctr.getParametrosFamilia";
-
+import getVisualforceBaseUrl from '@salesforce/apex/ccp_modeladorAutorizaciones_ctr.getVisualforceBaseUrl';
 export default class CcpModeladorMainContainer extends NavigationMixin(
   LightningElement
 ) {
@@ -2262,11 +2262,41 @@ export default class CcpModeladorMainContainer extends NavigationMixin(
     this.isOpenCreateAccount = false;
   }
 
-  handleRedirectPDF(cotizacion) {
+ /* handleRedirectPDF(cotizacion) {
     const url = this.isCommunity
       ? `/dealers/ccp_modeladorAutorizacionesEspeciales?isCotizacion=${cotizacion}&id=${this.acuerdoVentaRoot.idQuote}&idOpportunity=${this.acuerdoVentaRoot.idOpportunity}`
       : `/apex/ccp_modeladorAutorizacionesEspeciales?isCotizacion=${cotizacion}&id=${this.acuerdoVentaRoot.idQuote}&idOpportunity=${this.acuerdoVentaRoot.idOpportunity}`;
     this.openSameOriginUrl(url);
+  }*/
+ 
+  handleRedirectPDF(cotizacion) { // Refactored to handle both community and non-community URLs
+   const params = new URLSearchParams({
+    isCotizacion: String(cotizacion),
+    id: this.acuerdoVentaRoot.idQuote,
+    idOpportunity: this.acuerdoVentaRoot.idOpportunity
+  });
+  
+  const pdfPath = `/apex/ccp_modeladorAutorizacionesEspeciales?${params.toString()}`;
+  
+  if (!this.isCommunity) {
+    window.open(pdfPath, '_blank');
+    return;
+  }
+  
+  const pdfWindow = window.open('', '_blank');
+  getVisualforceBaseUrl()
+  .then((baseUrl) => {
+    const url = `${baseUrl}${pdfPath}`;
+    if (pdfWindow && !pdfWindow.closed) {
+      pdfWindow.location.replace(url);
+    }
+  })
+  .catch((error) => {
+    console.error('Error al obtener URL Visualforce:', error);
+    if (pdfWindow && !pdfWindow.closed) {
+      pdfWindow.close(); 
+      }
+    });
   }
 
   // LWS (Winter '27+) blocks window.open() for same-origin URLs in a new tab.

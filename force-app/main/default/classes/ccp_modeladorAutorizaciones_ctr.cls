@@ -2,8 +2,8 @@
  * @description       : 
  * @author            : estefania.jaramillo@globant.com
  * @group             : 
- * @last modified on  : 06-02-2023
- * @last modified by  : estefania.jaramillo@globant.com
+ * @last modified on  : 12-23-2026
+ * @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
 **/
 public without sharing class ccp_modeladorAutorizaciones_ctr {
 
@@ -36,6 +36,8 @@ public without sharing class ccp_modeladorAutorizaciones_ctr {
 		idAcuerdo = ApexPages.currentPage().getParameters().get('id');
 		idOpportunity = ApexPages.currentPage().getParameters().get('idOpportunity');
         isCotizacion = Boolean.valueOf(ApexPages.currentPage().getParameters().get('isCotizacion'));
+		
+		obtenerContenido();
 	}
 
 	public void obtenerContenido(){
