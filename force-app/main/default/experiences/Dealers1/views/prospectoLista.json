@@ -1,0 +1,46 @@
+{
+  "appPageId" : "9dabe126-e3b3-48ed-903d-2657c709baa4",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "0fb7627f-b4a3-4edc-bcff-0e1f0e800b41",
+  "label" : "Prospecto Lista",
+  "regions" : [ {
+    "id" : "6598ea04-c6c8-4077-baa4-6d1cd55736c5",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "enableInlineEdit" : true,
+        "filterName" : "{!filterId}",
+        "layout" : "FULL",
+        "pageSize" : 25,
+        "scope" : "{!objectName}",
+        "showActionBar" : true,
+        "showChartsPanel" : true,
+        "showDisplay" : "showall",
+        "showFilterPanel" : true,
+        "showImageIcon" : true,
+        "showManualRefreshButton" : true,
+        "showObjectName" : true,
+        "showPinnedList" : true,
+        "showSearchBar" : true
+      },
+      "componentName" : "forceCommunity:objectHome",
+      "id" : "30fdd565-a901-47d5-9dcb-81caca46b386",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "ffef1ae0-44ad-40f1-8a5b-ecac28ad3282",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "337ca1fc-333d-4ef4-aa14-9368d4a1343a",
+    "regionName" : "footer",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "list-00Q"
+}

@@ -1,0 +1,73 @@
+{
+  "appPageId" : "9dabe126-e3b3-48ed-903d-2657c709baa4",
+  "componentName" : "siteforce:dynamicLayout",
+  "dataProviders" : [ ],
+  "id" : "39b1919e-a0e4-40a5-a515-6e227f3f67a1",
+  "label" : "modeladorsubtab",
+  "regions" : [ {
+    "components" : [ {
+      "componentAttributes" : {
+        "background" : "background: rgba(0,0,0,0)",
+        "backgroundOverlay" : "rgba(0,0,0,0.5)",
+        "contentAreaWidth" : 100,
+        "sectionConfig" : {
+          "UUID" : "19aa378f-5b01-427d-bad2-5b851974a37e",
+          "columns" : [ {
+            "UUID" : "082cc3e0-8a18-4931-a8f5-7b8e1fc833e2",
+            "columnKey" : "1",
+            "columnName" : "Column 1",
+            "columnWidth" : "12",
+            "seedComponents" : [ ]
+          } ]
+        },
+        "sectionHeight" : 300
+      },
+      "componentName" : "forceCommunity:section",
+      "id" : "19aa378f-5b01-427d-bad2-5b851974a37e",
+      "regions" : [ {
+        "components" : [ {
+          "componentAttributes" : {
+            "isCommunity" : true,
+            "mode" : "{!mode}",
+            "opportunityId" : "{!OpportunityId}",
+            "quoteId" : "{!quoteId}"
+          },
+          "componentName" : "c:ccp_modeladorMainContainer",
+          "id" : "0ed0c8aa-f52b-4565-b654-197003b9d51f",
+          "renderPriority" : "NEUTRAL",
+          "renditionMap" : { },
+          "type" : "component"
+        } ],
+        "id" : "082cc3e0-8a18-4931-a8f5-7b8e1fc833e2",
+        "regionLabel" : "Column 1",
+        "regionName" : "1",
+        "renditionMap" : { },
+        "type" : "region"
+      } ],
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "831ba588-51a1-486d-95bb-f3ad4eaff895",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "modeladorsubtab"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "16b85d42-f762-40cb-b6b5-2d3b0a82784b",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "cfd311e9-7d8a-45a7-8f10-2bde0af7623c",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "custom-ccp-modeladorsubtab-cmp"
+}

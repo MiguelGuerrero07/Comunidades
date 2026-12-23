@@ -1,0 +1,153 @@
+{
+  "appPageId" : "9dabe126-e3b3-48ed-903d-2657c709baa4",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "f16d4746-a653-4b8e-affb-f951b9397f51",
+  "label" : "Propuesta Comercial Detalle",
+  "regions" : [ {
+    "components" : [ {
+      "componentAttributes" : {
+        "recordId" : "{!recordId}"
+      },
+      "componentName" : "forceCommunity:recordHeadline",
+      "id" : "d757a67e-80d8-4016-b0d2-abcfcf627f68",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : {
+        "flowArguments" : "[{\"label\":\"IdPropuesta\",\"dataType\":\"String\",\"supportsRecordId\":true,\"value\":\"{!Record.Id}\"},{\"label\":\"recordId\",\"dataType\":\"SObject\",\"supportsRecordId\":true,\"value\":\"{!Record.Id}\"}]",
+        "flowName" : "A_MF_Coberura_Prev"
+      },
+      "componentName" : "forceCommunity:flowCommunity",
+      "id" : "9af71917-d672-46e2-b2db-d5febf97ee80",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "9f59249f-432d-4cf1-a102-aba5e43ab5b2",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "recordId" : "{!recordId}"
+      },
+      "componentName" : "forceCommunity:pathAssistant",
+      "id" : "6930eea2-7dcc-425e-a7c2-35943ccce8e1",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "9e3e616b-0955-4f3b-9ea0-df6829094a1c",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "tabsetConfig" : {
+          "UUID" : "06267646-c9a3-44ed-b33f-f8e7ec6f0c4a",
+          "activeTab" : "",
+          "tabs" : [ {
+            "UUID" : "a1418df3-a5a8-4d16-93ab-e7334277b0e6",
+            "allowGuestUser" : true,
+            "locked" : false,
+            "seedComponents" : [ ],
+            "tabKey" : "1",
+            "tabName" : "Selección de Equipos"
+          }, {
+            "UUID" : "fd71cf63-792d-473a-8ed0-3da29ed46cff",
+            "allowGuestUser" : true,
+            "locked" : false,
+            "seedComponents" : [ ],
+            "tabKey" : "2",
+            "tabName" : "Detalles"
+          }, {
+            "UUID" : "e4873c57-161a-4785-a58e-47c03a0102ef",
+            "allowGuestUser" : true,
+            "locked" : false,
+            "seedComponents" : [ ],
+            "tabKey" : "3",
+            "tabName" : "Aprobaciones"
+          } ],
+          "useOverflowMenu" : false
+        }
+      },
+      "componentName" : "forceCommunity:tabset",
+      "id" : "06267646-c9a3-44ed-b33f-f8e7ec6f0c4a",
+      "regions" : [ {
+        "components" : [ {
+          "componentAttributes" : {
+            "height" : "600",
+            "pageName" : "PropuestaConsolidado",
+            "recordId" : "{!recordId}"
+          },
+          "componentName" : "forceCommunity:visualforcePage",
+          "id" : "6347e18a-8517-42fc-860f-59ba319520cd",
+          "renditionMap" : { },
+          "type" : "component"
+        } ],
+        "id" : "a1418df3-a5a8-4d16-93ab-e7334277b0e6",
+        "regionLabel" : "Selección de Equipos",
+        "regionName" : "1",
+        "renditionMap" : { },
+        "type" : "region"
+      }, {
+        "components" : [ {
+          "componentAttributes" : {
+            "recordId" : "{!recordId}"
+          },
+          "componentName" : "forceCommunity:lwcRecordDetail",
+          "id" : "bfb106dc-3159-435b-9a13-b82b12aa8cb8",
+          "renditionMap" : { },
+          "type" : "component"
+        } ],
+        "id" : "fd71cf63-792d-473a-8ed0-3da29ed46cff",
+        "regionLabel" : "Detalles",
+        "regionName" : "2",
+        "renditionMap" : { },
+        "type" : "region"
+      }, {
+        "components" : [ {
+          "componentAttributes" : {
+            "recordId" : "{!recordId}",
+            "width" : "MEDIUM"
+          },
+          "componentName" : "forceCommunity:relatedRecords",
+          "id" : "b4f91fbc-b94f-4e33-9291-3bddc2c22cf1",
+          "renditionMap" : { },
+          "type" : "component"
+        } ],
+        "id" : "e4873c57-161a-4785-a58e-47c03a0102ef",
+        "regionLabel" : "Aprobaciones",
+        "regionName" : "3",
+        "renditionMap" : { },
+        "type" : "region"
+      } ],
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "9df8d01d-414d-40b6-a0b2-01078a37453e",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "{!Record._Object}: {!Record._Title}"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "1e8072d8-c4b8-4a17-bf77-97a384b9c353",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "eabe20c8-35fa-467a-a2da-42d9f1c66889",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "detail-a1t"
+}

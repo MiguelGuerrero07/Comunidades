@@ -1,0 +1,12 @@
+{
+  "activeViewId" : "2c5a8f54-f503-40ea-a3db-514ae55357b6",
+  "appPageId" : "9dabe126-e3b3-48ed-903d-2657c709baa4",
+  "configurationTags" : [ ],
+  "devName" : "Propuesta_Comercial_Lista__c",
+  "id" : "f4b9065f-6f64-404d-8113-587c68ece897",
+  "label" : "Propuesta Comercial Lista",
+  "objectApiName" : "Oferta_Comercial__c",
+  "routeType" : "list-a1t",
+  "type" : "route",
+  "urlPrefix" : "oferta-comercial"
+}

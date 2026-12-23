@@ -1,0 +1,12 @@
+{
+  "activeViewId" : "6ce15a15-1145-416c-9291-ca534dd9b951",
+  "appPageId" : "9dabe126-e3b3-48ed-903d-2657c709baa4",
+  "configurationTags" : [ ],
+  "devName" : "Contrato_Lista_relacionada__c",
+  "id" : "c0127915-43e9-4b59-992e-c9592c072b04",
+  "label" : "Contrato Lista relacionada",
+  "objectApiName" : "Contract__c",
+  "routeType" : "relatedlist-a11",
+  "type" : "route",
+  "urlPrefix" : "contract"
+}

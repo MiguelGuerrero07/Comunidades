@@ -1,0 +1,12 @@
+{
+  "activeViewId" : "e5434416-057f-4b3e-a92d-6bf6cb3eef4e",
+  "appPageId" : "9dabe126-e3b3-48ed-903d-2657c709baa4",
+  "configurationTags" : [ ],
+  "devName" : "Acuerdo_Venta_Nueva__c",
+  "id" : "cb02d4cb-0e4b-499a-aec8-f79ed833670c",
+  "label" : "Acuerdo Venta Nueva 2",
+  "pageAccess" : "UseParent",
+  "routeType" : "custom-acuerdo-venta-nueva",
+  "type" : "route",
+  "urlPrefix" : "AcuerdoVentaNueva"
+}

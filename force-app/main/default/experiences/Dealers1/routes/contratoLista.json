@@ -1,0 +1,12 @@
+{
+  "activeViewId" : "287cbf53-d7e5-49b4-9b2f-b41e8e39a799",
+  "appPageId" : "9dabe126-e3b3-48ed-903d-2657c709baa4",
+  "configurationTags" : [ ],
+  "devName" : "Contrato_Lista__c",
+  "id" : "e054bc1a-7ad9-4112-b672-e3c220706d3c",
+  "label" : "Contrato Lista",
+  "objectApiName" : "Contract__c",
+  "routeType" : "list-a11",
+  "type" : "route",
+  "urlPrefix" : "contract"
+}

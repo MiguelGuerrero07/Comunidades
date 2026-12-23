@@ -1,0 +1,73 @@
+{
+  "appPageId" : "9dabe126-e3b3-48ed-903d-2657c709baa4",
+  "componentName" : "siteforce:dynamicLayout",
+  "dataProviders" : [ ],
+  "id" : "e5434416-057f-4b3e-a92d-6bf6cb3eef4e",
+  "label" : "Acuerdo Venta Nueva",
+  "regions" : [ {
+    "components" : [ {
+      "componentAttributes" : {
+        "background" : "background: rgba(0,0,0,0)",
+        "backgroundOverlay" : "rgba(0,0,0,0.5)",
+        "contentAreaWidth" : 100,
+        "sectionConfig" : {
+          "UUID" : "5bc231da-a179-4a6e-a87f-49c4fee8d6f6",
+          "columns" : [ {
+            "UUID" : "70004aa3-4b3f-497e-8f1f-d38eccfac64d",
+            "columnKey" : "1",
+            "columnName" : "Column 1",
+            "columnWidth" : "12",
+            "seedComponents" : [ ]
+          } ]
+        },
+        "sectionHeight" : 300
+      },
+      "componentName" : "forceCommunity:section",
+      "id" : "5bc231da-a179-4a6e-a87f-49c4fee8d6f6",
+      "regions" : [ {
+        "components" : [ {
+          "componentAttributes" : {
+            "isCommunity" : true,
+            "mode" : "{!mode}",
+            "opportunityId" : "{!OpportunityId}",
+            "quoteId" : "{!quoteId}"
+          },
+          "componentName" : "c:ccp_modeladorMainContainer",
+          "id" : "b07f2415-6b0b-4f9e-aee7-e18f870944e3",
+          "renderPriority" : "NEUTRAL",
+          "renditionMap" : { },
+          "type" : "component"
+        } ],
+        "id" : "70004aa3-4b3f-497e-8f1f-d38eccfac64d",
+        "regionLabel" : "Column 1",
+        "regionName" : "1",
+        "renditionMap" : { },
+        "type" : "region"
+      } ],
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "42a8abcf-04ca-49c1-abad-1be95ddd3f59",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Acuerdo Venta Nueva"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "bbe8ef9b-d292-4939-8d71-d5067012898e",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "16216b11-06d3-4086-bf93-dd558e3f2527",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "custom-acuerdo-venta-nueva"
+}

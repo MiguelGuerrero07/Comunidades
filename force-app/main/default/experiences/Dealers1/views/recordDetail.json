@@ -1,0 +1,74 @@
+{
+  "appPageId" : "9dabe126-e3b3-48ed-903d-2657c709baa4",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "47d94bd8-c2ea-45d9-b1c5-802b76bf5122",
+  "label" : "Record Detail",
+  "regions" : [ {
+    "id" : "bbbfbc13-bcc2-477f-8353-33840dae9161",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "recordId" : "{!recordId}"
+      },
+      "componentName" : "forceCommunity:recordHeadline",
+      "id" : "5c26e765-b741-4634-b50b-bbc541ba2b57",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : {
+        "recordId" : "{!recordId}"
+      },
+      "componentName" : "c:ccp_mensajeSuccessCreateAccount",
+      "id" : "e6571f0a-7697-4bb5-ba8d-89d5774e5779",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : {
+        "detailsTabLabel" : "Detalles",
+        "discussionsTabLabel" : "Noticias",
+        "recordId" : "{!recordId}",
+        "relatedTabLabel" : "Relacionado",
+        "tab1Type" : "details",
+        "tab2Type" : "related",
+        "tab3Type" : "chatter",
+        "tab4Type" : "none",
+        "timelineTabLabel" : "Actividad"
+      },
+      "componentName" : "forceCommunity:recordHomeTabs",
+      "id" : "24fbd86d-3a29-413b-852b-4ff65206287f",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "e0327349-6b82-433e-892c-039308b815d6",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "3b90260f-5ceb-4f39-8f71-1c0361648445",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "{!Record._Object}: {!Record._Title}"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "de4336f4-e96a-4f32-a300-2745ed98cf3c",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "6c1dac04-44e8-4d9a-b63c-5954c7b557c3",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "detail"
+}

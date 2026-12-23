@@ -1,0 +1,243 @@
+{
+  "activeBrandingSetId" : "643996fb-1b74-41aa-a7b6-a7f87ed787f4",
+  "customCSS" : "",
+  "developerName" : "service",
+  "id" : "f4e8b875-24b8-4e75-b7a7-92fded8fd676",
+  "label" : "Napili",
+  "layouts" : {
+    "Inner" : "c1bc2f75-b6de-4d2f-a71f-2115592130e4",
+    "Login" : "9c3ea0df-738a-41dd-a59a-5e30a1d5a024",
+    "ServiceNotAvailable" : "33597c7e-e2dd-4dd7-b1c2-93157752cdce"
+  },
+  "type" : "theme",
+  "views" : [ {
+    "componentAttributes" : { },
+    "componentName" : "salesforceIdentity:loginBody2",
+    "id" : "9c3ea0df-738a-41dd-a59a-5e30a1d5a024",
+    "label" : "Login",
+    "regions" : [ {
+      "id" : "abd80cf0-547a-4e05-b78e-40870660a04b",
+      "regionName" : "header",
+      "type" : "region"
+    }, {
+      "id" : "dec5176b-da1d-49dc-9c81-b5a0f4ac240f",
+      "regionName" : "content",
+      "type" : "region"
+    }, {
+      "id" : "8f4c75d3-c5c2-48a7-82aa-fcefbcc6d651",
+      "regionName" : "footer",
+      "type" : "region"
+    } ],
+    "type" : "view"
+  }, {
+    "componentAttributes" : {
+      "IsDefaultHeaderHidden" : false,
+      "IsDefaultNotificationsHidden" : false,
+      "fixedPageWidth" : 853,
+      "isPageWidthFixed" : false
+    },
+    "componentName" : "siteforce:serviceBody",
+    "id" : "c1bc2f75-b6de-4d2f-a71f-2115592130e4",
+    "label" : "Default",
+    "regions" : [ {
+      "id" : "b1010e9b-1c9a-42b8-a596-53a9a35d8179",
+      "regionName" : "customHeader",
+      "type" : "region"
+    }, {
+      "components" : [ {
+        "componentAttributes" : {
+          "contineActionLabel" : "Ask the community",
+          "continueLabel" : "Don’t see it?",
+          "crossObjectTypeaheadApiNames" : [ {
+            "isPublic" : true,
+            "name" : "Account"
+          }, {
+            "isPublic" : true,
+            "name" : "Opportunity"
+          }, {
+            "isPublic" : true,
+            "name" : "Contact"
+          }, {
+            "isPublic" : true,
+            "name" : "Lead"
+          }, {
+            "isPublic" : true,
+            "name" : "Solicitud_de_Paternidad__c"
+          } ],
+          "enableAutocomplete" : true,
+          "maxNumberOfResults" : 6,
+          "placeholder" : "Búsqueda...",
+          "questionResultsFirst" : true,
+          "showContinueAction" : false,
+          "signInActionLabel" : "Sign in to ask the community"
+        },
+        "componentName" : "forceCommunity:searchBox",
+        "id" : "d9527271-3015-44f9-b3d4-4ff8eac3b84e",
+        "renditionMap" : { },
+        "type" : "component"
+      } ],
+      "id" : "285e14f9-963b-41e4-9260-e46692d8706d",
+      "regionName" : "search",
+      "type" : "region"
+    }, {
+      "components" : [ {
+        "componentAttributes" : {
+          "communityBuilderLabel" : "Community Builder",
+          "communitySetupLabel" : "Community Setup",
+          "contactSupportLabel" : "Contactar asistencia técnica",
+          "filterName" : "MyCases",
+          "homeLabel" : "Inicio",
+          "includeContactSupport" : false,
+          "includeMessages" : false,
+          "loginLabel" : "Iniciar sesión",
+          "logoutLabel" : "Cerrar sesión",
+          "myAccountLabel" : "Mi cuenta",
+          "showUserSettings" : true,
+          "userSettingsLabel" : "Mis ajustes",
+          "viewProfileLabel" : "Mi perfil"
+        },
+        "componentName" : "selfService:userProfileMenu",
+        "id" : "0ac04fed-9f4f-4ccd-948e-db19e7cf9d1b",
+        "renditionMap" : { },
+        "type" : "component"
+      } ],
+      "id" : "8e3e3147-7104-4da6-91cd-34db90a287b8",
+      "regionName" : "profileMenu",
+      "type" : "region"
+    }, {
+      "components" : [ {
+        "componentAttributes" : {
+          "NavigationMenuEditorRefresh" : "Default_Navigation",
+          "hideAppLauncher" : false,
+          "hideHomeText" : false
+        },
+        "componentName" : "forceCommunity:globalNavigation",
+        "id" : "ccca6169-b328-4c84-a935-ffdf07b0dde3",
+        "renditionMap" : { },
+        "type" : "component"
+      } ],
+      "id" : "d39fb26a-5630-437b-b9e2-6fe8f1213ff3",
+      "regionName" : "navBar",
+      "type" : "region"
+    }, {
+      "components" : [ {
+        "componentAttributes" : {
+          "headerLabel" : "Recent Messages"
+        },
+        "componentName" : "forceChatter:newMessageNotification",
+        "id" : "54e1aaaa-f579-4d7d-a762-bcae00a06393",
+        "renditionMap" : { },
+        "type" : "component"
+      } ],
+      "id" : "f0bc3306-380b-4018-8fe2-7b0e46fcf330",
+      "regionName" : "customRegion",
+      "type" : "region"
+    }, {
+      "components" : [ {
+        "componentAttributes" : {
+          "tabsetConfig" : {
+            "UUID" : "b4ffda3f-b2fc-420d-8788-89768e348be3",
+            "activeTab" : "",
+            "tabs" : [ {
+              "UUID" : "082a7f93-3d70-4d09-aa29-69ef78f57c81",
+              "allowGuestUser" : false,
+              "locked" : false,
+              "seedComponents" : [ ],
+              "tabKey" : "1",
+              "tabName" : "Mi asignación"
+            }, {
+              "UUID" : "51cfff28-8c6d-476f-be9d-b1fbfb284c45",
+              "allowGuestUser" : false,
+              "locked" : false,
+              "seedComponents" : [ ],
+              "tabKey" : "2",
+              "tabName" : "Clientes"
+            }, {
+              "UUID" : "3d1de2ae-fe33-4dfc-b5cc-95d44c3cc1b8",
+              "allowGuestUser" : false,
+              "locked" : false,
+              "seedComponents" : [ ],
+              "tabKey" : "3",
+              "tabName" : "Inventario"
+            } ],
+            "useOverflowMenu" : true
+          }
+        },
+        "componentName" : "forceCommunity:tabLayout",
+        "id" : "b4ffda3f-b2fc-420d-8788-89768e348be3",
+        "regions" : [ {
+          "components" : [ {
+            "componentAttributes" : {
+              "flowArguments" : "",
+              "flowName" : "CCP_InformacionUsuarioTienda"
+            },
+            "componentName" : "forceCommunity:flowCommunity",
+            "id" : "06e679c4-8f74-4662-85da-1a5635788a73",
+            "renditionMap" : { },
+            "type" : "component"
+          } ],
+          "id" : "082a7f93-3d70-4d09-aa29-69ef78f57c81",
+          "regionLabel" : "Mi asignación",
+          "regionName" : "1",
+          "renditionMap" : { },
+          "type" : "region"
+        }, {
+          "components" : [ {
+            "componentAttributes" : { },
+            "componentName" : "c:ccp_BusquedaClienteEBS_lwc",
+            "id" : "8bf8b59d-11d0-47ac-aa06-0a063d074a85",
+            "renditionMap" : { },
+            "type" : "component"
+          } ],
+          "id" : "51cfff28-8c6d-476f-be9d-b1fbfb284c45",
+          "regionLabel" : "Clientes",
+          "regionName" : "2",
+          "renditionMap" : { },
+          "type" : "region"
+        }, {
+          "components" : [ {
+            "componentAttributes" : { },
+            "componentName" : "c:ccp_ConsultaInventario_lwc",
+            "id" : "cf41298e-afd9-4f00-b756-03c97ffdae37",
+            "renditionMap" : { },
+            "type" : "component"
+          } ],
+          "id" : "3d1de2ae-fe33-4dfc-b5cc-95d44c3cc1b8",
+          "regionLabel" : "Inventario",
+          "regionName" : "3",
+          "renditionMap" : { },
+          "type" : "region"
+        } ],
+        "renditionMap" : { },
+        "type" : "component"
+      } ],
+      "id" : "0836b9eb-51a0-44fa-b995-ce2e5efe5fb8",
+      "regionName" : "footer",
+      "type" : "region"
+    } ],
+    "type" : "view"
+  }, {
+    "componentAttributes" : {
+      "fixedPageWidth" : 1170,
+      "headerBgColor" : "rgba(0, 0, 0, 0)",
+      "isHeaderPinned" : false,
+      "isHeroUnderHeader" : false,
+      "isPageWidthFixed" : true,
+      "showHeader" : true,
+      "showHero" : true
+    },
+    "componentName" : "siteforce:themeLayoutStarter",
+    "id" : "33597c7e-e2dd-4dd7-b1c2-93157752cdce",
+    "label" : "ServiceNotAvailable",
+    "regions" : [ {
+      "id" : "8153e47b-9072-43c3-8b55-d785ed60aed9",
+      "regionName" : "themeHeader",
+      "type" : "region"
+    }, {
+      "id" : "f3ed0343-5b6d-41bc-b6f7-8cfeb2c9c609",
+      "regionName" : "themeFooter",
+      "type" : "region"
+    } ],
+    "type" : "view"
+  } ]
+}

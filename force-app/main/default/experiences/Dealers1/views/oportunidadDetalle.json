@@ -1,0 +1,167 @@
+{
+  "appPageId" : "9dabe126-e3b3-48ed-903d-2657c709baa4",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "71c3f1a3-d266-43cd-99c6-b0e21f414ab5",
+  "label" : "Oportunidad Detalle",
+  "regions" : [ {
+    "id" : "5a841e41-e6c8-4cc7-b218-33388340d97b",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "recordId" : "{!recordId}"
+      },
+      "componentName" : "forceCommunity:recordHeadline",
+      "id" : "bf34f7b9-a806-4e23-ae28-d9fc50e2971d",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : {
+        "recordId" : "{!recordId}"
+      },
+      "componentName" : "forceCommunity:pathAssistant",
+      "id" : "bf838899-c2be-4f91-a415-db69537c544b",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : {
+        "tabsetConfig" : {
+          "UUID" : "f8e6ecdf-67ba-4652-8725-dfd0055a8578",
+          "activeTab" : "",
+          "tabs" : [ {
+            "UUID" : "76fd6517-9140-4b93-8e03-ffbf76b819fd",
+            "allowGuestUser" : false,
+            "locked" : false,
+            "seedComponents" : [ ],
+            "tabKey" : "1",
+            "tabName" : "Detalles"
+          }, {
+            "UUID" : "d6027ece-1fcc-49e2-8960-de7ed8a47e35",
+            "allowGuestUser" : false,
+            "locked" : false,
+            "seedComponents" : [ ],
+            "tabKey" : "2",
+            "tabName" : "Relacionado"
+          }, {
+            "UUID" : "2344b36e-0fa2-4127-a045-300a3e11fdcb",
+            "allowGuestUser" : false,
+            "locked" : false,
+            "seedComponents" : [ ],
+            "tabKey" : "be6a3",
+            "tabName" : "Chatter"
+          } ],
+          "useOverflowMenu" : false
+        }
+      },
+      "componentName" : "forceCommunity:tabset",
+      "id" : "f8e6ecdf-67ba-4652-8725-dfd0055a8578",
+      "regions" : [ {
+        "components" : [ {
+          "componentAttributes" : {
+            "recordId" : "{!recordId}"
+          },
+          "componentName" : "forceCommunity:recordDetail",
+          "id" : "e4f1324d-b680-4890-bb52-6851f01083f5",
+          "renditionMap" : { },
+          "type" : "component"
+        } ],
+        "id" : "76fd6517-9140-4b93-8e03-ffbf76b819fd",
+        "regionLabel" : "Detalles",
+        "regionName" : "1",
+        "renditionMap" : { },
+        "type" : "region"
+      }, {
+        "components" : [ {
+          "componentAttributes" : {
+            "isCommunity" : true
+          },
+          "componentName" : "c:ccp_modeladorListAcuerdosVenta_cmp",
+          "id" : "0e6b1fef-6e7d-4426-9778-c4a6d01263dd",
+          "renditionMap" : { },
+          "type" : "component"
+        }, {
+          "componentAttributes" : { },
+          "componentName" : "c:ccp_refreshRelatedListsAuraWrapperEBS",
+          "id" : "a96291dd-162b-429b-bdbf-5a5338166aa9",
+          "renditionMap" : { },
+          "type" : "component"
+        }, {
+          "componentAttributes" : {
+            "recordId" : "{!recordId}"
+          },
+          "componentName" : "forceCommunity:relatedRecords",
+          "id" : "85723346-b5e1-4844-b353-fc9b585fd007",
+          "renditionMap" : { },
+          "type" : "component"
+        } ],
+        "id" : "d6027ece-1fcc-49e2-8960-de7ed8a47e35",
+        "regionLabel" : "Relacionado",
+        "regionName" : "2",
+        "renditionMap" : { },
+        "type" : "region"
+      }, {
+        "components" : [ {
+          "componentAttributes" : {
+            "context" : "RECORD",
+            "recordId" : "{!recordId}",
+            "width" : "MEDIUM"
+          },
+          "componentName" : "forceCommunity:feedPublisher",
+          "id" : "f611529a-64be-4b50-a199-f1334f41f3ca",
+          "renditionMap" : { },
+          "type" : "component"
+        }, {
+          "componentAttributes" : {
+            "canChangeSorting" : true,
+            "defaultFilter" : "",
+            "feedDesign" : "DEFAULT",
+            "hasFeedSearch" : true,
+            "subjectId" : "{!recordId}",
+            "type" : "Record"
+          },
+          "componentName" : "forceCommunity:forceCommunityFeed",
+          "id" : "b9eaa288-e3fb-4312-8f8e-dd7c30d23046",
+          "renditionMap" : { },
+          "type" : "component"
+        } ],
+        "id" : "2344b36e-0fa2-4127-a045-300a3e11fdcb",
+        "regionLabel" : "Chatter",
+        "regionName" : "be6a3",
+        "renditionMap" : { },
+        "type" : "region"
+      } ],
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "0432da66-dbe1-4045-b0e1-994536e3d4cc",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "72b09ad4-8830-4ab7-9bf9-1b4e4c0f79b6",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "{!Record._Object}: {!Record._Title}"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "1532f3b9-8c1a-47a0-89f6-088553736539",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "bf613239-7e4d-440c-8dda-e8b5c8210a48",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "detail-006"
+}

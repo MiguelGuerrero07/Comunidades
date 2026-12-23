@@ -1,0 +1,12 @@
+{
+  "activeViewId" : "39b1919e-a0e4-40a5-a515-6e227f3f67a1",
+  "appPageId" : "9dabe126-e3b3-48ed-903d-2657c709baa4",
+  "configurationTags" : [ ],
+  "devName" : "modeladorsubtab__c",
+  "id" : "f336412f-9e0c-4e08-a772-cb9fd1c87fc6",
+  "label" : "modeladorsubtab 2",
+  "pageAccess" : "UseParent",
+  "routeType" : "custom-ccp-modeladorsubtab-cmp",
+  "type" : "route",
+  "urlPrefix" : "ccp-modeladorsubtab-cmp"
+}

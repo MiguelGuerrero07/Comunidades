@@ -1,0 +1,11 @@
+{
+  "activeViewId" : "296b06ac-80b7-4907-9099-d500b5a1b8be",
+  "appPageId" : "9dabe126-e3b3-48ed-903d-2657c709baa4",
+  "configurationTags" : [ ],
+  "devName" : "Prospecto_Detalle__c",
+  "id" : "6f74a491-e4f9-4889-9ab3-61ef6c86119a",
+  "label" : "Prospecto Detalle",
+  "routeType" : "detail-00Q",
+  "type" : "route",
+  "urlPrefix" : "lead"
+}

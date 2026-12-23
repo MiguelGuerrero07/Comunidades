@@ -1,0 +1,11 @@
+{
+  "activeViewId" : "4bb66b8b-0e8e-43ae-ac4c-0a1324025282",
+  "appPageId" : "9dabe126-e3b3-48ed-903d-2657c709baa4",
+  "configurationTags" : [ ],
+  "devName" : "Prospecto_Lista_relacionada__c",
+  "id" : "2bfe00ce-f445-4984-8ddc-05f54f633873",
+  "label" : "Prospecto Lista relacionada",
+  "routeType" : "relatedlist-00Q",
+  "type" : "route",
+  "urlPrefix" : "lead"
+}

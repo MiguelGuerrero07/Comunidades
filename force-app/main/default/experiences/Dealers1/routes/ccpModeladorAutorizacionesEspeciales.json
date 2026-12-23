@@ -1,0 +1,12 @@
+{
+  "activeViewId" : "e1ab4e5c-9daf-4600-ae51-c0a02afd2093",
+  "appPageId" : "9dabe126-e3b3-48ed-903d-2657c709baa4",
+  "configurationTags" : [ ],
+  "devName" : "ccp_modeladorAutorizacionesEspeciales__c",
+  "id" : "d744f5f6-a359-4f24-b64c-5996fd7d96a3",
+  "label" : "ccp_modeladorAutorizacionesEspeciales",
+  "pageAccess" : "UseParent",
+  "routeType" : "custom-ccp-modeladorautorizacionesespeciales",
+  "type" : "route",
+  "urlPrefix" : "ccp-modeladorautorizacionesespeciales"
+}

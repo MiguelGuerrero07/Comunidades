@@ -1,0 +1,46 @@
+{
+  "appPageId" : "9dabe126-e3b3-48ed-903d-2657c709baa4",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "2c5a8f54-f503-40ea-a3db-514ae55357b6",
+  "label" : "Propuesta Comercial Lista",
+  "regions" : [ {
+    "id" : "6715ced9-d3cc-4c96-9b1e-9a2147ff2de8",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "enableInlineEdit" : true,
+        "filterName" : "{!filterId}",
+        "layout" : "FULL",
+        "pageSize" : 25,
+        "scope" : "{!objectName}",
+        "showActionBar" : true,
+        "showChartsPanel" : true,
+        "showDisplay" : "showall",
+        "showFilterPanel" : true,
+        "showImageIcon" : true,
+        "showManualRefreshButton" : true,
+        "showObjectName" : true,
+        "showPinnedList" : true,
+        "showSearchBar" : true
+      },
+      "componentName" : "forceCommunity:objectHome",
+      "id" : "67a4fad8-1ab1-4d57-bfb2-acfdc28bbf78",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "32f553e1-78c9-42ca-bbd1-a71ffa4f4ce7",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "0a58ab78-64e2-4b72-9441-52eb8e6b3963",
+    "regionName" : "footer",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "list-a1t"
+}

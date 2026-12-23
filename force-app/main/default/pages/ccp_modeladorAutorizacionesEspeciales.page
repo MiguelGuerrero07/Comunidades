@@ -1,0 +1,419 @@
+<!--
+@description       : Pdf del modelador de autorizaciones especiales 
+@author            : estefania.jaramillo@globant.com
+@group             : 
+@last modified on  : 03-15-2023
+@last modified by  : estefania.jaramillo@globant.com
+-->
+<apex:page id="PdfOfertaComercial2" controller="ccp_modeladorAutorizaciones_ctr" action="{!obtenerContenido}" applyBodyTag="false"
+    standardStylesheets="true" renderAs="pdf">
+
+    <head>
+        <style type="text/css" media="print">
+            .marca_agua {
+                background: url("{!URLFOR($Resource.Cotizador, 'att_marca_agua.png')}") no-repeat center center fixed;
+                -webkit-background-size: cover;
+                -moz-background-size: cover;
+                -o-background-size: cover;
+                background-size: cover;
+            }
+
+            body {
+                font-family: SansSerif;
+                font-size: 12pt;
+            }
+        </style>
+    </head>
+
+
+    <body class="marca_agua">
+        <apex:outputPanel id="OP_NoExisteModeladoFinal" rendered="{!statusAcuerdo != 'Aprobada' }">
+            <table width="100%" cellspacing="0" cellpadding="0">
+                <tr>
+                    <td style="width:100%;text-align:center;">
+                        <apex:image url="{!URLFOR($Resource.Cotizador, 'logo_pdf.png')}" width="149px" height="73px" />
+                    </td>
+                </tr>
+                <tr>
+                    <td>&nbsp;</td>
+                </tr>
+                <tr>
+                    <td style="width:100%;text-align:center;" class="Incorrecto">
+                        <apex:outputText value="{!$Label.CCP_NoExisteAcuerdoDeVenta}" style="color:#ED1C24; font-size:18pt;" />
+                    </td>
+                </tr>
+            </table>
+            <br/>
+        </apex:outputPanel>
+
+        <apex:outputPanel id="OP_ExisteModeladoFinal" rendered="{!statusAcuerdo == 'Aprobada'}">
+            <table width="100%" cellspacing="0" cellpadding="0">
+                <tr>
+                    <td style="width:40%;text-align:left;">
+                        <apex:image url="{!URLFOR($Resource.Cotizador, 'logo_pdf.png')}" width="149px" height="73px" />
+                    </td>
+                    <td style="width:60%;text-align:center;">
+                        <apex:outputText value="{!$Label.CCP_TituloFormatoEspeciales}" style="color:#3366CC; font-size:18pt;" />
+                    </td>
+                </tr>
+            </table>
+            <br/>
+            <table width="100%" cellspacing="0" cellpadding="0">
+                <tr>
+                    <td style="width:10%;text-align:center; border:solid 1px #3366CC;">
+                        <apex:outputText value="{!$Label.CCP_VigenciaPDF}" style="color:#000000; font-size:9pt;" />
+                    </td>
+                    <td style="width:20%;text-align:center; border-top:solid 1px #3366CC; border-right:solid 1px #3366CC; border-bottom:solid 1px #3366CC;">
+                        <apex:outputText value="{!$Label.CCP_FolioProductoPDF}" style="color:#000000; font-size:9pt;" />
+                    </td>
+                    <td style="width:5%;text-align:center;">
+                        &nbsp;
+                    </td>
+                    <td style="width:10%;text-align:center; border:solid 1px #3366CC; background-color:#538DD5;">
+                        <apex:outputText value="{!$Label.CCP_RegionPDF}" style="color:#FFFFFF; font-size:9pt;" />
+                    </td>
+                    <td style="width:20%;text-align:center; border-top:solid 1px #3366CC; border-right:solid 1px #3366CC; border-bottom:solid 1px #3366CC; background-color:#538DD5;">
+                        <apex:outputText value="{!$Label.CCP_CanalDeVentas}" style="color:#FFFFFF; font-size:9pt;" />
+                    </td>
+                    <td style="width:35%;text-align:center; border-top:solid 1px #3366CC; border-right:solid 1px #3366CC; border-bottom:solid 1px #3366CC; background-color:#538DD5;">
+                        <apex:outputText value="{!$Label.CCP_NombreClientePDF}" style="color:#FFFFFF; font-size:9pt;" />
+                    </td>
+                </tr>
+                <tr>
+                    <td style="width:10%;text-align:center; border-left:solid 1px #3366CC; border-bottom:solid 1px #3366CC; border-right:solid 1px #3366CC; background-color:#FFFF00;">
+                        <!-- <apex:outputPanel rendered="{!acuerdo.CCP_Aprobado__c == true}"> -->
+                        <apex:outputText value="{0, date, dd'/'MM'/'yy}" style="color:#000000; font-size:9pt;">
+                            <apex:param value="{!vigencia}" />
+                        </apex:outputText>
+                        <!-- </apex:outputPanel> -->
+
+                    </td>
+                    <td style="width:20%;text-align:center; border-bottom:solid 1px #3366CC; border-right:solid 1px #3366CC; background-color:#FFFF00;">
+                        <!-- <apex:outputPanel rendered="{!acuerdo.CCP_Aprobado__c == true}"> -->
+                        <apex:outputText value="{!folio}" style="color:#000000; font-size:9pt;" />
+                        <!-- </apex:outputPanel> -->
+
+                    </td>
+                    <td style="width:5%;text-align:center;">
+                        &nbsp;
+                    </td>
+                    <td style="width:10%;text-align:center; border-left:solid 1px #3366CC; border-bottom:solid 1px #3366CC; border-right:solid 1px #3366CC;">
+                        <apex:outputText value="{!region}" style="color:#000000; font-size:9pt;" />
+                    </td>
+                    <td style="width:20%;text-align:center; border-bottom:solid 1px #3366CC; border-right:solid 1px #3366CC;">
+                        <apex:outputText value="{!segmento}" style="color:#000000; font-size:9pt;" />
+                    </td>
+                    <td style="width:35%;text-align:center; border-bottom:solid 1px #3366CC; border-right:solid 1px #3366CC;">
+                        <apex:outputText value="{!nombreCuenta}" style="color:#000000; font-size:9pt;" />
+                    </td>
+                </tr>
+            </table>
+            <br/>
+            <table width="100%" cellspacing="0" cellpadding="0">
+                <tr>
+                    <td style="width:10%;text-align:center; border:solid 1px #3366CC;">
+                        <apex:outputText value="Fecha Folio" style="color:#000000; font-size:9pt;" />
+                    </td>
+                    <td style="width:20%;text-align:center; border-top:solid 1px #3366CC; border-bottom:solid 1px #3366CC; border-right:solid 1px #3366CC;">
+                        <!-- <apex:outputPanel rendered="{!acuerdo.CCP_Aprobado__c == true}"> -->
+                        <apex:outputText value="{0, date, dd'/'MM'/'yy} " style="color:#000000; font-size:9pt;">
+                            <apex:param value="{!fechaFolio}" />
+                        </apex:outputText>
+                        <!-- </apex:outputPanel> -->
+
+                    </td>
+                    <td colspan="4">
+                    </td>
+                </tr>
+            </table>
+
+            <br/>
+            <table width="100%" cellspacing="0" cellpadding="0">
+                <tr>
+                    <td rowspan="2" style="width:10%;text-align:center; border:solid 1px #3366CC;">
+                        <apex:outputText value="{!$Label.CCP_PagoTotalProyectoConImpuestos}" style="color:#000000; font-size:6pt;" />
+                    </td>
+                    <td rowspan="2" style="width:20%;text-align:center; border-top:solid 1px #3366CC; border-right:solid 1px #3366CC; border-bottom:solid 1px #3366CC;">
+                        <apex:outputText value="{0, number, currency}" style="color:#000000; font-size:9pt;">
+                            <apex:param value="{!total}" />
+                        </apex:outputText>
+                    </td>
+                    <td style="width:5%;text-align:center;">
+                        &nbsp;
+                    </td>
+                    <td style="width:10%;text-align:center; border:solid 1px #3366CC; background-color:#538DD5;">
+                        <apex:outputText value="{!$Label.CCP_SegmentoPDF}" style="color:#FFFFFF; font-size:9pt;" />
+                    </td>
+                    <td style="width:22%;text-align:center; border:solid 1px #3366CC; background-color:#538DD5;">
+                        <apex:outputText value="{!$Label.CCP_AfectacionComision}" style="color:#FFFFFF; font-size:9pt;" />
+                    </td>
+                    <td style="width:35%;text-align:center; border-top:solid 1px #3366CC; border-right:solid 1px #3366CC; border-bottom:solid 1px #3366CC; background-color:#538DD5;">
+                        <apex:outputText value="{!$Label.CCP_NombreEjecutivoPDF}" style="color:#FFFFFF; font-size:9pt;" />
+                    </td>
+                </tr>
+                <tr>
+                    <td style="width:5%;text-align:center;">
+                        &nbsp;
+                    </td>
+                    <td style="width:5%;text-align:center; border-left:solid 1px #3366CC; border-bottom:solid 1px #3366CC; border-right:solid 1px #3366CC;">
+                        <apex:outputText value="{!tipoConfiguradorOferta}" style="color:#000000; font-size:9pt;" />
+                    </td>
+                    <td style="width:10%;text-align:center; border-left:solid 1px #3366CC; border-bottom:solid 1px #3366CC; border-right:solid 1px #3366CC;">
+                        <apex:outputText value="{!afectacion} %" style="color:#000000; font-size:9pt;" />
+                    </td>
+                    <td style="width:20%;text-align:center; border-bottom:solid 1px #3366CC; border-right:solid 1px #3366CC;">
+                        <apex:outputText value="{!attuid}" style="color:#000000; font-size:9pt;" />
+                    </td>
+                </tr>
+            </table>
+            <br/>
+
+            <apex:outputPanel id="ExistenMesesRentaGratis" rendered="{!existenMesesGratis == true}">
+                <table width="100%" cellspacing="0" cellpadding="0">
+                    <tr>
+                        <td style="width:30%;text-align:center; border:solid 1px #3366CC;">
+                            <apex:outputText value="{!$Label.CCP_MesesGratisPdf}" style="color:#000000; font-size:9pt;" />
+                        </td>
+                        <apex:repeat id="MesesGratis" value="{!mesesGratis}" var="MesGs">
+                            <td style="width:10%;text-align:center; border-top:solid 1px #3366CC; border-right:solid 1px #3366CC; border-bottom:solid 1px #3366CC;">
+                                <apex:outputText value="{!MesGs}" style="color:#000000; font-size:9pt;" />
+                            </td>
+                        </apex:repeat>
+                        <td style="width:15%;text-align:center;">
+                            &nbsp;
+                        </td>
+                    </tr>
+                </table>
+                <br/>
+            </apex:outputPanel>
+
+
+            <!-- <apex:outputPanel id="OP_CondicionesNegocio" rendered="{!acuerdo.CCP_CondicionesDeNegocio__c != null}"> -->
+            <table width="100%" cellspacing="0" cellpadding="0">
+                <tr>
+                    <td style="width:25%; text-align:center; border:solid 1px #3366CC;">
+                        <apex:outputText value="{!$Label.CCP_CondicionesDeNegocio}" style="color:#000000; font-size:9pt;" />
+                    </td>
+                    <td style="width:75%;text-align:left; border-top:solid 1px #3366CC; border-right:solid 1px #3366CC; border-bottom:solid 1px #3366CC;">
+                        <apex:outputText value="{!condicionesNegocio}" style="color:#000000; font-size:9pt; padding-left:2px;" />
+                    </td>
+                </tr>
+            </table>
+            <br/>
+            <!-- </apex:outputPanel> -->
+
+            <table width="100%" cellspacing="0" cellpadding="0">
+                <tr>
+                    <td style="width:10%;text-align:center; border:solid 1px #ED1C24;">
+                        <apex:outputText value="{!$Label.CCP_LeyendaExclusividadPDF}" style="color:#000000; font-size:9pt;" />
+                    </td>
+                </tr>
+            </table>
+            <br/>
+            <!-- <apex:outputPanel rendered="{!tieneOfertas == true}"> -->
+            <apex:outputPanel rendered="{!isCotizacion == false}">
+                    <table width="100%" cellspacing="0" cellpadding="0">
+                        <tr>
+                            <td style="width:10%;text-align:center; border:solid 1px #3366CC; background-color:#538DD5;">
+                                <apex:outputText value="{!$Label.CCP_MovimientoPDF}" style="color:#FFFFFF; font-size:8pt;" />
+                            </td>
+                            <td style="width:15%;text-align:center; border-top:solid 1px #3366CC; border-right:solid 1px #3366CC; border-bottom:solid 1px #3366CC; background-color:#538DD5;">
+                                <apex:outputText value="{!$Label.CCP_NOMBRECCUENTAFINANCIERAPDF}" style="color:#FFFFFF; font-size:8pt;" />
+                            </td>
+                            <td style="width:15%;text-align:center; border-top:solid 1px #3366CC; border-right:solid 1px #3366CC; border-bottom:solid 1px #3366CC; background-color:#538DD5;">
+                                <apex:outputText value="{!$Label.CCP_RFCCUENTAFINANCIERAPDF}" style="color:#FFFFFF; font-size:8pt;" />
+                            </td>
+                            <td style="width:10%;text-align:center; border-top:solid 1px #3366CC; border-right:solid 1px #3366CC; border-bottom:solid 1px #3366CC; background-color:#538DD5;">
+                                <apex:outputText value="{!$Label.CCP_RFCClientePDF}" style="color:#FFFFFF; font-size:8pt;" />
+                            </td>
+                            <td style="width:50%;text-align:center; border-top:solid 1px #3366CC; border-right:solid 1px #3366CC; border-bottom:solid 1px #3366CC; background-color:#538DD5;">
+                                <apex:outputText value="{!$Label.CCP_OFERTACOMERCIAL}" style="color:#FFFFFF; font-size:8pt;" />
+                            </td>
+                        </tr>
+                        <!-- <apex:outputPanel id="ofertas" rendered="{!keyOfertasNegocio.size >  0}"> -->
+                            <apex:repeat value="{!ofertasComerciales}" var="oferta">
+                    
+                        <apex:repeat value="{!oferta.Reparticion}" var="reparticion">
+                            <tr>
+                                <td style="width:15%;text-align:center; border-bottom:solid 1px #3366CC; border-left:solid 1px #3366CC; border-right:solid 1px #3366CC;">
+                                    <!--apex:outputText value="Nuevo" style="color:#000000; font-size:8pt;" /-->
+                                    <apex:outputText value="{!oferta.nombreTipoMovimiento}" style="color:#000000; font-size:8pt;"></apex:outputText> 
+                                </td>
+                                <!-- <td style="width:15%;text-align:center; border-bottom:solid 1px #3366CC; border-right:solid 1px #3366CC;">
+                                    <apex:outputText value="{!reparticion.Cuenta.name}" style="color:#000000; font-size:8pt;" />
+                                </td> -->
+                                <td style="width:15%;text-align:center; border-bottom:solid 1px #3366CC; border-right:solid 1px #3366CC;">
+                                    <apex:outputText value="{!reparticion.CuentaFinanciera.name}" style="color:#000000; font-size:8pt;" />
+                                </td>
+                                <td style="width:15%;text-align:center; border-bottom:solid 1px #3366CC; border-right:solid 1px #3366CC;">
+                                    <apex:outputText value="{!reparticion.CuentaFinanciera.rfc}" style="color:#000000; font-size:8pt;" />
+                                </td>
+                                <td style="width:15%;text-align:center; border-bottom:solid 1px #3366CC; border-right:solid 1px #3366CC;">
+                                    <apex:outputText value="{!reparticion.CuentaFinanciera.idAMDOCS}" style="color:#000000; font-size:8pt;" />
+                                </td>
+                                <td style="width:50%;text-align:left; border-bottom:solid 1px #3366CC; border-right:solid 1px #3366CC;">
+                                    <apex:outputText value="{!reparticion.numeroLineasAsignadas} {!oferta.Plan.nombre} " style="color:#000000; font-size:7pt;"
+                                    />
+                                    <apex:outputText value="// " style="color:#000000; font-size:7pt;" rendered="{!IF(oferta.Plan.descuento == null,true,false)}"></apex:outputText>
+                                    <apex:outputPanel id="descuentoPlan" rendered="{!IF(oferta.Plan.descuento != null,true,false)}">
+                                        <apex:outputText value=" Desc.{!oferta.Plan.descuento}%//" style="color:#000000; font-size:7pt;"></apex:outputText>
+                                    </apex:outputPanel>
+                                    <apex:outputPanel id="nombreDispositivo" rendered="{!oferta.Dispositivo.isPropio == true}">
+                                        <apex:outputText value=" {!$Label.CCP_NOMBRESIMCARDEQUIPO} " style="color:#000000; font-size:7pt;"/>
+                                    </apex:outputPanel>
+                                    <!--apex:outputPanel id="isPropioandDescuento" rendered="{!IF(((oferta.Dispositivo.isPropio == false || oferta.Dispositivo.isPropio == null) && (oferta.Dispositivo.descuento != null)),true,false)}">
+                                        <apex:outputText value=" Desc.{!oferta.Dispositivo.descuento}% " style="color:#000000; font-size:7pt;"/>
+                                    </apex:outputPanel-->
+                                    <!--apex:outputPanel id="nombreDispositivoOferta" rendered="{!oferta.Dispositivo.isPropio == false || oferta.Dispositivo.isPropio == null  }"-->
+                                    <apex:outputPanel id="nombreDispositivoOferta" rendered="{!IF(oferta.Dispositivo.isPropio == false || oferta.Dispositivo.isPropio == null,true,false)}">
+                                        <!--apex:outputText value="Diferencial. $ " style="color:#000000; font-size:7pt;"></apex:outputText-->
+                                        <apex:outputText value=" {!oferta.Dispositivo.nombre} " style="color:#000000; font-size:7pt;"/>
+                                    </apex:outputPanel>
+                                    <apex:outputPanel id="isPropioFalseandDescuento" rendered="{!IF(oferta.Dispositivo.isPropio == false && oferta.Dispositivo.descuento != null,true,false)}">
+                                        <apex:outputText value=" Desc.{!oferta.Dispositivo.descuento}% " style="color:#000000; font-size:7pt;"/>
+                                    </apex:outputPanel>
+                                    <apex:outputText value=" Diferencial. ($ " style="color:#000000; font-size:7pt;" rendered="{!IF(oferta.Dispositivo.isPropio == false || oferta.Dispositivo.isPropio == null,true,false)}"></apex:outputText>
+                                    <apex:outputText value="{0, number, ###,###.00 Sin IVA c/u) }" style="color:#000000; font-size:7pt;" rendered="{!IF(oferta.Dispositivo.isPropio == false || oferta.Dispositivo.isPropio == null,true,false)}">
+                                        
+                                    <apex:param value="{!IF(NOT(ISNULL(oferta.Dispositivo.descuento)), ((oferta.Dispositivo.precio/1.16) * (1-(oferta.Dispositivo.descuento/100))),(oferta.Dispositivo.precio/1.16))}"/>
+                                    <!--apex:param value="{!oferta.Dispositivo.precio}"/-->
+
+                                    </apex:outputText>
+                                    <!--apex:outputText value="// {!oferta.Plan.descuento}% DMR //" style="color:#000000; font-size:7pt;"></apex:outputText-->
+                                    <apex:outputText value="// {!oferta.compromiso} meses // " style="color:#000000; font-size:7pt;" />
+                                    <apex:outputPanel id="numeroCuotas" rendered="{!oferta.numCuotas != null}">
+                                        <apex:outputText value=" {!$Label.CCP_FormaPagoTitulo} Un pago // " rendered="{!oferta.numCuotas == 0 }" style="color:#000000; font-size:7pt;"
+                                        />
+                                        <apex:outputText value=" {!$Label.CCP_FormaPagoTitulo} {!oferta.numCuotas} cuotas // " rendered="{!oferta.numCuotas > 0  }"
+                                            style="color:#000000; font-size:7pt;" />
+                                    </apex:outputPanel>
+                                    <apex:outputText value="Addon(s): " style="color:#000000; font-size:7pt;" rendered="{!oferta.Addons.size != 0}"></apex:outputText>
+                                    <apex:repeat value="{!oferta.Addons}" var="addon">
+                                        <apex:outputText value="{!addon.nombre}  " style="color:#000000; font-size:7pt;" />
+                                        <apex:outputText value="(" style="color:#000000; font-size:7pt;" rendered="{!IF(addon.descuento !=null,true,false)}"></apex:outputText>
+                                        <apex:outputText value="{0, number, ###,###.00 c/u }" style="color:#000000; font-size:7pt;" rendered="{!IF(addon.descuento !=null,true,false)}">
+                                            <apex:param value="{!IF(NOT(ISNULL(addon.descuento)),((addon.precio/addon.IVA)/addon.IEPS) * (1-(addon.descuento/100)),((addon.precio/addon.IVA)/addon.IEPS))}"></apex:param>
+                                        </apex:outputText>
+                                        <apex:outputText value=")" style="color:#000000; font-size:7pt;" rendered="{!IF(addon.descuento !=null,true,false)}"></apex:outputText>
+                                        <apex:outputText value="(" style="color:#000000; font-size:7pt;" rendered="{!IF(addon.descuento == null, true, false)}"></apex:outputText>
+                                        <apex:outputText value="{0, number, ###,###.00 c/u }" style="color:#000000; font-size:7pt;" rendered="{!IF(addon.descuento == null, true, false)}">
+                                        <apex:outputText value=")" style="color:#000000; font-size:7pt;" rendered="{!IF(addon.descuento == null, true, false)}"></apex:outputText>
+                                        <apex:param value="{!IF(ISNULL(addon.descuento),((addon.precio/addon.IVA)/addon.IEPS),((addon.precio/addon.IVA)/addon.IEPS))}"></apex:param>
+                                        </apex:outputText>
+                                        <apex:outputText value=" Desc. {!addon.descuento}% , " style="color:#000000; font-size:7pt;" rendered="{!IF(addon.descuento != null,true,false)}"/>
+                                    </apex:repeat>
+
+                                </td>
+                            </tr>
+                        </apex:repeat>
+                    
+                    
+                    </apex:repeat>
+
+                    
+                        <!-- </apex:outputPanel> -->
+                    </table>
+            </apex:outputPanel>
+            <!-- </apex:outputPanel> -->
+            <apex:outputPanel rendered="{!isCotizacion == true}">
+                    <table width="100%" cellspacing="0" cellpadding="0">
+                        <tr>
+                            <td style="width:10%;text-align:center; border:solid 1px #3366CC; background-color:#538DD5;">
+                                <apex:outputText value="{!$Label.CCP_MovimientoPDF}" style="color:#FFFFFF; font-size:8pt;" />
+                            </td>
+                            <td style="width:15%;text-align:center; border-top:solid 1px #3366CC; border-right:solid 1px #3366CC; border-bottom:solid 1px #3366CC; background-color:#538DD5;">
+                                <apex:outputText value="{!$Label.CCP_NOMBRECCUENTAFINANCIERAPDF}" style="color:#FFFFFF; font-size:8pt;" />
+                            </td>
+                            <td style="width:15%;text-align:center; border-top:solid 1px #3366CC; border-right:solid 1px #3366CC; border-bottom:solid 1px #3366CC; background-color:#538DD5;">
+                                <apex:outputText value="{!$Label.CCP_RFCCUENTAFINANCIERAPDF}" style="color:#FFFFFF; font-size:8pt;" />
+                            </td>
+                            <td style="width:10%;text-align:center; border-top:solid 1px #3366CC; border-right:solid 1px #3366CC; border-bottom:solid 1px #3366CC; background-color:#538DD5;">
+                                <apex:outputText value="{!$Label.CCP_RFCClientePDF}" style="color:#FFFFFF; font-size:8pt;" />
+                            </td>
+                            <td style="width:50%;text-align:center; border-top:solid 1px #3366CC; border-right:solid 1px #3366CC; border-bottom:solid 1px #3366CC; background-color:#538DD5;">
+                                <apex:outputText value="{!$Label.CCP_OFERTACOMERCIAL}" style="color:#FFFFFF; font-size:8pt;" />
+                            </td>
+                        </tr>
+                        <!-- <apex:outputPanel id="ofertas" rendered="{!keyOfertasNegocio.size >  0}"> -->
+                            <apex:repeat value="{!ofertasComerciales}" var="oferta">
+                                <tr>
+                                    <td style="width:15%;text-align:center; border-bottom:solid 1px #3366CC; border-left:solid 1px #3366CC; border-right:solid 1px #3366CC;">
+                                        <!--apex:outputText value="Nuevo" style="color:#000000; font-size:8pt;" /-->
+                                        <apex:outputText value="{!oferta.nombreTipoMovimiento}" style="color:#000000; font-size:8pt;"></apex:outputText> 
+                                    </td>
+                                    <!-- <td style="width:15%;text-align:center; border-bottom:solid 1px #3366CC; border-right:solid 1px #3366CC;">
+                                        <apex:outputText value="{!reparticion.Cuenta.name}" style="color:#000000; font-size:8pt;" />
+                                    </td> -->
+                                    <td style="width:15%;text-align:center; border-bottom:solid 1px #3366CC; border-right:solid 1px #3366CC;">
+                                        <apex:outputText value="{!oferta.Cuenta.name}" style="color:#000000; font-size:8pt;" />
+                                    </td>
+                                    <td style="width:15%;text-align:center; border-bottom:solid 1px #3366CC; border-right:solid 1px #3366CC;">
+                                        <apex:outputText value="{!oferta.Cuenta.rfc}" style="color:#000000; font-size:8pt;" />
+                                    </td>
+                                    <td style="width:15%;text-align:center; border-bottom:solid 1px #3366CC; border-right:solid 1px #3366CC;">
+                                        <apex:outputText value="" style="color:#000000; font-size:8pt;" />
+                                    </td>
+                                    <td style="width:50%;text-align:left; border-bottom:solid 1px #3366CC; border-right:solid 1px #3366CC;">
+                                        <apex:outputText value="{!oferta.cantidadSuscripciones} {!oferta.Plan.nombre} " style="color:#000000; font-size:7pt;"
+                                        />
+                                        <apex:outputText value="// " style="color:#000000; font-size:7pt;" rendered="{!IF(oferta.Plan.descuento == null,true,false)}"></apex:outputText>
+                                        <apex:outputPanel id="descuentoPlan" rendered="{!IF(oferta.Plan.descuento != null,true,false)}">
+                                            <apex:outputText value=" Desc.{!oferta.Plan.descuento}%//" style="color:#000000; font-size:7pt;"></apex:outputText>
+                                        </apex:outputPanel>
+                                        <apex:outputPanel id="nombreDispositivo" rendered="{!oferta.Dispositivo.isPropio == true}">
+                                            <apex:outputText value=" {!$Label.CCP_NOMBRESIMCARDEQUIPO} " style="color:#000000; font-size:7pt;"/>
+                                        </apex:outputPanel>
+                                        <!--apex:outputPanel id="isPropioandDescuento" rendered="{!IF(((oferta.Dispositivo.isPropio == false || oferta.Dispositivo.isPropio == null) && (oferta.Dispositivo.descuento != null)),true,false)}">
+                                            <apex:outputText value=" Desc.{!oferta.Dispositivo.descuento}% " style="color:#000000; font-size:7pt;"/>
+                                        </apex:outputPanel-->
+                                        <!--apex:outputPanel id="nombreDispositivoOferta" rendered="{!oferta.Dispositivo.isPropio == false || oferta.Dispositivo.isPropio == null  }"-->
+                                        <apex:outputPanel id="nombreDispositivoOferta" rendered="{!IF(oferta.Dispositivo.isPropio == false || oferta.Dispositivo.isPropio == null,true,false)}">
+                                            <!--apex:outputText value="Diferencial. $ " style="color:#000000; font-size:7pt;"></apex:outputText-->
+                                            <apex:outputText value=" {!oferta.Dispositivo.nombre} " style="color:#000000; font-size:7pt;"/>
+                                        </apex:outputPanel>
+                                        <apex:outputPanel id="isPropioFalseandDescuento" rendered="{!IF(oferta.Dispositivo.isPropio == false && oferta.Dispositivo.descuento != null,true,false)}">
+                                            <apex:outputText value=" Desc.{!oferta.Dispositivo.descuento}% " style="color:#000000; font-size:7pt;"/>
+                                        </apex:outputPanel>
+                                        <apex:outputText value=" Diferencial. ($ " style="color:#000000; font-size:7pt;" rendered="{!IF(oferta.Dispositivo.isPropio == false || oferta.Dispositivo.isPropio == null,true,false)}"></apex:outputText>
+                                        <apex:outputText value="{0, number, ###,###.00 Sin IVA c/u) }" style="color:#000000; font-size:7pt;" rendered="{!IF(oferta.Dispositivo.isPropio == false || oferta.Dispositivo.isPropio == null,true,false)}">
+                                            
+                                        <apex:param value="{!IF(NOT(ISNULL(oferta.Dispositivo.descuento)), ((oferta.Dispositivo.precio/1.16) * (1-(oferta.Dispositivo.descuento/100))),(oferta.Dispositivo.precio/1.16))}"/>
+                                        <!--apex:param value="{!oferta.Dispositivo.precio}"/-->
+        
+                                        </apex:outputText>
+                                        <!--apex:outputText value="// {!oferta.Plan.descuento}% DMR //" style="color:#000000; font-size:7pt;"></apex:outputText-->
+                                        <apex:outputText value="// {!oferta.compromiso} meses // " style="color:#000000; font-size:7pt;" />
+                                        <apex:outputPanel id="numeroCuotas" rendered="{!oferta.numCuotas != null}">
+                                            <apex:outputText value=" {!$Label.CCP_FormaPagoTitulo} Un pago // " rendered="{!oferta.numCuotas == 0 }" style="color:#000000; font-size:7pt;"
+                                            />
+                                            <apex:outputText value=" {!$Label.CCP_FormaPagoTitulo} {!oferta.numCuotas} cuotas // " rendered="{!oferta.numCuotas > 0  }"
+                                                style="color:#000000; font-size:7pt;" />
+                                        </apex:outputPanel>
+                                        <apex:outputText value="Addon(s): " style="color:#000000; font-size:7pt;" rendered="{!oferta.Addons.size != 0}"></apex:outputText>
+                                        <apex:repeat value="{!oferta.Addons}" var="addon">
+                                            <apex:outputText value="{!addon.nombre}  " style="color:#000000; font-size:7pt;" />
+                                            <apex:outputText value="(" style="color:#000000; font-size:7pt;" rendered="{!IF(addon.descuento !=null,true,false)}"></apex:outputText>
+                                            <apex:outputText value="{0, number, ###,###.00 c/u }" style="color:#000000; font-size:7pt;" rendered="{!IF(addon.descuento !=null,true,false)}">
+                                                <apex:param value="{!IF(NOT(ISNULL(addon.descuento)),((addon.precio/addon.IVA)/addon.IEPS) * (1-(addon.descuento/100)),((addon.precio/addon.IVA)/addon.IEPS))}"></apex:param>
+                                            </apex:outputText>
+                                            <apex:outputText value=")" style="color:#000000; font-size:7pt;" rendered="{!IF(addon.descuento !=null,true,false)}"></apex:outputText>
+                                            <apex:outputText value="(" style="color:#000000; font-size:7pt;" rendered="{!IF(addon.descuento == null, true, false)}"></apex:outputText>
+                                            <apex:outputText value="{0, number, ###,###.00 c/u }" style="color:#000000; font-size:7pt;" rendered="{!IF(addon.descuento == null, true, false)}">
+                                            <apex:outputText value=")" style="color:#000000; font-size:7pt;" rendered="{!IF(addon.descuento == null, true, false)}"></apex:outputText>
+                                            <apex:param value="{!IF(ISNULL(addon.descuento),((addon.precio/addon.IVA)/addon.IEPS),((addon.precio/addon.IVA)/addon.IEPS))}"></apex:param>
+                                            </apex:outputText>
+                                            <apex:outputText value=" Desc. {!addon.descuento}% , " style="color:#000000; font-size:7pt;" rendered="{!IF(addon.descuento != null,true,false)}"/>
+                                        </apex:repeat>
+        
+                                    </td>
+                                </tr>     
+                            </apex:repeat>
+
+                    
+                        <!-- </apex:outputPanel> -->
+                    </table>
+            </apex:outputPanel>
+        </apex:outputPanel>
+    </body>
+
+</apex:page>

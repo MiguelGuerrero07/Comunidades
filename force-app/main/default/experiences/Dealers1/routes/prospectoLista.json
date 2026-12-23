@@ -1,0 +1,11 @@
+{
+  "activeViewId" : "0fb7627f-b4a3-4edc-bcff-0e1f0e800b41",
+  "appPageId" : "9dabe126-e3b3-48ed-903d-2657c709baa4",
+  "configurationTags" : [ ],
+  "devName" : "Prospecto_Lista__c",
+  "id" : "f5b6db46-4d69-4094-82f5-c9b890355a9a",
+  "label" : "Prospecto Lista",
+  "routeType" : "list-00Q",
+  "type" : "route",
+  "urlPrefix" : "lead"
+}

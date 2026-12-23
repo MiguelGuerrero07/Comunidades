@@ -1,0 +1,31 @@
+{
+  "appPageId" : "9dabe126-e3b3-48ed-903d-2657c709baa4",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "39cb11fe-4473-4505-a700-bbd23526e585",
+  "label" : "__MISSING LABEL__ Flexipage_service_view-omniscript_title not found! Please add it to the correct section in sites.xml",
+  "regions" : [ {
+    "id" : "6a00f607-5200-48c3-b695-1fd4e1d1179f",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : { },
+      "componentName" : "industries_service_excellence:omniscriptContainer",
+      "id" : "5f01e69a-3fb5-4387-b683-e4c475782503",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "8303b03b-a723-4b63-905f-101fc600a770",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "c9830d70-cdaa-4fb4-8bed-f7d2dcdb7eb3",
+    "regionName" : "footer",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "omniscript"
+}

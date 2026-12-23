@@ -1,0 +1,100 @@
+{
+  "appPageId" : "9dabe126-e3b3-48ed-903d-2657c709baa4",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "a57ff11d-b506-4481-ab1a-1c4321903db9",
+  "label" : "Contrato Detalle",
+  "regions" : [ {
+    "id" : "9f1c1111-d574-4ec1-9cf7-0cffef481554",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "recordId" : "{!recordId}"
+      },
+      "componentName" : "forceCommunity:recordHeadline",
+      "id" : "c8a34eb0-a648-4a6e-8a04-7d6d9b4c442a",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : {
+        "tabsetConfig" : {
+          "UUID" : "d7c23bdb-bf6a-4efd-8168-75520497fe71",
+          "activeTab" : "",
+          "tabs" : [ {
+            "UUID" : "6df995e1-7778-424f-b117-81452610e3ea",
+            "allowGuestUser" : false,
+            "locked" : false,
+            "seedComponents" : [ ],
+            "tabKey" : "1",
+            "tabName" : "Seleccionar color"
+          } ],
+          "useOverflowMenu" : false
+        }
+      },
+      "componentName" : "forceCommunity:tabset",
+      "id" : "d7c23bdb-bf6a-4efd-8168-75520497fe71",
+      "regions" : [ {
+        "components" : [ {
+          "componentAttributes" : { },
+          "componentName" : "c:DC_ColorSelectionByLinesNMF",
+          "id" : "51cd907a-f889-4377-94fc-eb0412a2de61",
+          "renditionMap" : { },
+          "type" : "component"
+        } ],
+        "id" : "6df995e1-7778-424f-b117-81452610e3ea",
+        "regionLabel" : "Seleccionar color",
+        "regionName" : "1",
+        "renditionMap" : { },
+        "type" : "region"
+      } ],
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : {
+        "detailsTabLabel" : "Detalles",
+        "discussionsTabLabel" : "Feed",
+        "recordId" : "{!recordId}",
+        "relatedTabLabel" : "Relacionado",
+        "tab1Type" : "details",
+        "tab2Type" : "related",
+        "tab3Type" : "chatter",
+        "tab4Type" : "none",
+        "timelineTabLabel" : "Activity"
+      },
+      "componentName" : "forceCommunity:recordHomeTabs",
+      "id" : "69d4fca0-6cac-4ebd-b917-cc98dbbf0328",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "ee7f5519-1296-41e3-8ea1-547c3e8d1fcf",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "453f7744-14c6-4f6b-a14b-c49f922eb18d",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "{!Record._Object}: {!Record._Title}"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "95c377f0-802e-4244-b47d-ded23f64361f",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "e007dae2-084b-4098-90dc-273841846abe",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "detail-a11"
+}

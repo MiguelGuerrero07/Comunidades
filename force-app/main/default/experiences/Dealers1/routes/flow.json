@@ -1,0 +1,12 @@
+{
+  "activeViewId" : "2b915f48-1228-4ebd-91d6-630b66bf4d3c",
+  "appPageId" : "9dabe126-e3b3-48ed-903d-2657c709baa4",
+  "configurationTags" : [ ],
+  "devName" : "Flow",
+  "id" : "b31c50d0-e674-4bd2-82fa-0ecb0cc53457",
+  "label" : "Flow",
+  "pageAccess" : "UseParent",
+  "routeType" : "flow",
+  "type" : "route",
+  "urlPrefix" : "flow"
+}
