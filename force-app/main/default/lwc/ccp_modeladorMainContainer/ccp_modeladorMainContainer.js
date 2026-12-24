@@ -71,6 +71,8 @@ import JERARQUIZACION from "@salesforce/schema/Quote.CCP_JerarquizacionExpedient
 import mtdObtListDocuments from "@salesforce/apex/CCP_ListVIewDocumentsEBS_Ctrl.mtdObtListDocuments";
 import linkRankMethod from "@salesforce/apex/CCP_ListVIewDocumentsEBS_Ctrl.linkRankMethod";
 import getParametrosFamilia from "@salesforce/apex/CCP_ModeladorSemaforo_ctr.getParametrosFamilia";
+
+//Url para Comunidad
 import getVisualforceBaseUrl from '@salesforce/apex/ccp_modeladorAutorizaciones_ctr.getVisualforceBaseUrl';
 export default class CcpModeladorMainContainer extends NavigationMixin(
   LightningElement

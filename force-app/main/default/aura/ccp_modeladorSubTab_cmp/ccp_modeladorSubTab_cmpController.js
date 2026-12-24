@@ -6,8 +6,7 @@
         component.set("v.quoteId",pageReference.state.c__quoteId);
         component.set("v.status",pageReference.state.c__status);
     },
-    navigateQuote : function(component) {
-     
+    navigateQuote : function(component, event) {
         var isComunity=event.getParam('isComunity');
         if(isComunity) {
             var workspaceAPI = component.find("navService");
@@ -23,7 +22,6 @@
             component.set("v.showSpin",false);
         } else {
             var workspaceAPI = component.find("workspace");
-           
             workspaceAPI.getEnclosingTabId().then(function(tabId) {
                 workspaceAPI.closeTab({
                     tabId: tabId
