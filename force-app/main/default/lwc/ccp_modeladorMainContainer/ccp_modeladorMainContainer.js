@@ -72,8 +72,9 @@ import mtdObtListDocuments from "@salesforce/apex/CCP_ListVIewDocumentsEBS_Ctrl.
 import linkRankMethod from "@salesforce/apex/CCP_ListVIewDocumentsEBS_Ctrl.linkRankMethod";
 import getParametrosFamilia from "@salesforce/apex/CCP_ModeladorSemaforo_ctr.getParametrosFamilia";
 
-//Url para Comunidad
+//Para la creación del pdf en comunidades
 import getVisualforceBaseUrl from '@salesforce/apex/ccp_modeladorAutorizaciones_ctr.getVisualforceBaseUrl';
+
 export default class CcpModeladorMainContainer extends NavigationMixin(
   LightningElement
 ) {
@@ -2264,27 +2265,28 @@ export default class CcpModeladorMainContainer extends NavigationMixin(
     this.isOpenCreateAccount = false;
   }
 
- /* handleRedirectPDF(cotizacion) {
+  /*handleRedirectPDF(cotizacion) {
     const url = this.isCommunity
       ? `/dealers/ccp_modeladorAutorizacionesEspeciales?isCotizacion=${cotizacion}&id=${this.acuerdoVentaRoot.idQuote}&idOpportunity=${this.acuerdoVentaRoot.idOpportunity}`
       : `/apex/ccp_modeladorAutorizacionesEspeciales?isCotizacion=${cotizacion}&id=${this.acuerdoVentaRoot.idQuote}&idOpportunity=${this.acuerdoVentaRoot.idOpportunity}`;
     this.openSameOriginUrl(url);
   }*/
  
-  handleRedirectPDF(cotizacion) { // Refactored to handle both community and non-community URLs
-   const params = new URLSearchParams({
+  // Refactored to handle both community and non-community URLs 
+ handleRedirectPDF(cotizacion) {
+  const params = new URLSearchParams({
     isCotizacion: String(cotizacion),
     id: this.acuerdoVentaRoot.idQuote,
     idOpportunity: this.acuerdoVentaRoot.idOpportunity
   });
   
   const pdfPath = `/apex/ccp_modeladorAutorizacionesEspeciales?${params.toString()}`;
-  
+ 
   if (!this.isCommunity) {
     window.open(pdfPath, '_blank');
     return;
   }
-  
+ 
   const pdfWindow = window.open('', '_blank');
   getVisualforceBaseUrl()
   .then((baseUrl) => {
@@ -2296,7 +2298,7 @@ export default class CcpModeladorMainContainer extends NavigationMixin(
   .catch((error) => {
     console.error('Error al obtener URL Visualforce:', error);
     if (pdfWindow && !pdfWindow.closed) {
-      pdfWindow.close(); 
+      pdfWindow.close();
       }
     });
   }

@@ -11,7 +11,7 @@
             // handle error
             break;
           case "LOADED":
-         
+            
             console.log(JSON.parse(JSON.stringify(component.get("v.OppObj"))));
             console.log('StageName Loaded: '+component.get("v.OppObj")["StageName"]);
             helper.getOpportunity(component,event,helper);
@@ -22,12 +22,13 @@
           case "CHANGED":
             helper.getOpportunity(component,event,helper);
             // more stuff
-           
+            
             console.log('StageName Changed: '+component.get("v.OppObj")["StageName"]);
-            break;
-
-            default:
-            break;
+	    break;  
+        
+        default:
+        break;
+            
         }
       },
 
@@ -79,6 +80,5 @@
                 else{
                     helper.openCaseCloneTab(component, event);
                 }
-       
     },    
 })

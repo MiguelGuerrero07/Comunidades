@@ -6,6 +6,7 @@
         component.set("v.quoteId",pageReference.state.c__quoteId);
         component.set("v.status",pageReference.state.c__status);
     },
+    
     navigateQuote : function(component, event) {
         var isComunity=event.getParam('isComunity');
         if(isComunity) {
@@ -15,9 +16,9 @@
             var quoteParam = quoteId && quoteId !== "null" ? "&c__quoteId=" + quoteId : "";
             var urlEvent = $A.get("e.force:navigateToURL");
             urlEvent.setParams({
+                // Pass your community URL
                 "url":  window.location.origin + '/dealers/s/ccp-modeladorsubtab-cmp?c__crecordId='  + event.getParam('idRecord') + quoteParam + '&c__status=edit'
-            }
-                              );   // Pass your community URL
+            });
             urlEvent.fire();
             component.set("v.showSpin",false);
         } else {
